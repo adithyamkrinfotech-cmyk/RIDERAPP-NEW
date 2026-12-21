@@ -17,3 +17,7 @@ export const submitBankDetails = async () => {
 export const getApplicationStatus = async () => {
   throw new Error('registrationService.getApplicationStatus not implemented');
 };
+
+export const submitPersonalInformation = submitPersonalInfo;
+
+export const uploadDocuments = uploadDocument;

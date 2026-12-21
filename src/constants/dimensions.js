@@ -1,3 +1,7 @@
-export const DIMENSIONS = {};
+export const DIMENSIONS = {
+  spacing: {},
+  radius: {},
+  fontSize: {},
+};
 
 export default DIMENSIONS;

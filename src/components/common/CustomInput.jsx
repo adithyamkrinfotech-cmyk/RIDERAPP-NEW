@@ -1,23 +1,33 @@
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, TextInput, Text, StyleSheet } from 'react-native';
 
-const CustomInput = () => {
+const CustomInput = ({
+  label,
+  value,
+  onChangeText,
+  placeholder,
+  style,
+  inputStyle,
+  ...rest
+}) => {
   return (
-    <View style={styles.container}>
-      <Text style={styles.text}>CustomInput</Text>
+    <View style={[styles.container, style]}>
+      {label ? <Text style={styles.label}>{label}</Text> : null}
+      <TextInput
+        style={[styles.input, inputStyle]}
+        value={value}
+        onChangeText={onChangeText}
+        placeholder={placeholder}
+        {...rest}
+      />
     </View>
   );
 };
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  text: {
-    fontSize: 16,
-  },
+  container: {},
+  label: {},
+  input: {},
 });
 
 export default CustomInput;

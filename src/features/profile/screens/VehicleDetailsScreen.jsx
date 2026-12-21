@@ -4,7 +4,7 @@ import { View, Text, StyleSheet } from 'react-native';
 const VehicleDetailsScreen = () => {
   return (
     <View style={styles.container}>
-      <Text style={styles.text}>VehicleDetailsScreen</Text>
+      <Text style={styles.title}>VehicleDetailsScreen</Text>
     </View>
   );
 };
@@ -12,12 +12,10 @@ const VehicleDetailsScreen = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: 'center',
     alignItems: 'center',
+    justifyContent: 'center',
   },
-  text: {
-    fontSize: 16,
-  },
+  title: {},
 });
 
 export default VehicleDetailsScreen;

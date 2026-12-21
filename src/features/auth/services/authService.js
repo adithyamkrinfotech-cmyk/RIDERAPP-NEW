@@ -2,6 +2,10 @@ export const sendOTP = async () => {
   throw new Error('authService.sendOTP not implemented');
 };
 
+export const requestOTP = async () => {
+  throw new Error('authService.requestOTP is not implemented yet');
+};
+
 export const verifyOTP = async () => {
   throw new Error('authService.verifyOTP not implemented');
 };

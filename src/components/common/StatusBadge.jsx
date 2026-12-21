@@ -3,42 +3,45 @@ import { View, Text, StyleSheet } from 'react-native';
 
 const BADGE_STYLES = {
   approved: {
-    bg: '#DDF3E8',
-    text: '#1E9E68',
+    backgroundColor: '#DDF3E8',
+    color: '#1E9E68',
     label: 'Approved',
   },
   rejected: {
-    bg: '#F9D6D6',
-    text: '#C62828',
+    backgroundColor: '#F9D6D6',
+    color: '#C62828',
     label: 'Rejected',
   },
   pending: {
-    bg: '#FBE4D0',
-    text: '#C26A12',
+    backgroundColor: '#FBE4D0',
+    color: '#C26A12',
     label: 'Verification Pending',
   },
 };
 
-const StatusBadge = ({ type = 'pending' }) => {
-  const config = BADGE_STYLES[type] || BADGE_STYLES.pending;
+const StatusBadge = ({ type = 'pending', label, style, textStyle }) => {
+  const config = BADGE_STYLES[type];
 
   return (
-    <View style={[styles.badge, { backgroundColor: config.bg }]}>
-      <Text style={[styles.text, { color: config.text }]}>{config.label}</Text>
+    <View
+      style={[
+        styles.badge,
+        config && { backgroundColor: config.backgroundColor },
+        style,
+      ]}>
+      <Text style={[styles.text, config && { color: config.color }, textStyle]}>
+        {label || (config && config.label) || ''}
+      </Text>
     </View>
   );
 };
 
 const styles = StyleSheet.create({
   badge: {
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-    borderRadius: 6,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
-  text: {
-    fontSize: 12,
-    fontWeight: '500',
-  },
+  text: {},
 });
 
 export default StatusBadge;

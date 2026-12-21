@@ -1,22 +1,18 @@
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, ActivityIndicator, StyleSheet } from 'react-native';
 
-const LoadingIndicator = () => {
+const LoadingIndicator = ({ size = 'large', color, style }) => {
   return (
-    <View style={styles.container}>
-      <Text style={styles.text}>LoadingIndicator</Text>
+    <View style={[styles.container, style]}>
+      <ActivityIndicator size={size} color={color} />
     </View>
   );
 };
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
-    justifyContent: 'center',
     alignItems: 'center',
-  },
-  text: {
-    fontSize: 16,
+    justifyContent: 'center',
   },
 });
 

@@ -1,5 +1,11 @@
 export const COLORS = {
   primary: '#FF5733',
+  secondary: '#E63E1C',
+  background: '#FFF3EB',
+  surface: '#FFFFFF',
+  success: '#1E9E68',
+  warning: '#C26A12',
+  error: '#C62828',
   primaryDark: '#E63E1C',
   primaryDeep: '#CC290A',
   peachBg: '#FFF3EB',

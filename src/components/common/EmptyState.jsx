@@ -1,23 +1,22 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 
-const EmptyState = () => {
+const EmptyState = ({ title = 'No data available', message = '', style }) => {
   return (
-    <View style={styles.container}>
-      <Text style={styles.text}>EmptyState</Text>
+    <View style={[styles.container, style]}>
+      <Text style={styles.title}>{title}</Text>
+      {message ? <Text style={styles.message}>{message}</Text> : null}
     </View>
   );
 };
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
-    justifyContent: 'center',
     alignItems: 'center',
+    justifyContent: 'center',
   },
-  text: {
-    fontSize: 16,
-  },
+  title: {},
+  message: {},
 });
 
 export default EmptyState;

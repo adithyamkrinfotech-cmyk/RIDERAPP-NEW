@@ -1,23 +1,24 @@
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { TouchableOpacity, Text, StyleSheet } from 'react-native';
 
-const CustomButton = () => {
+const CustomButton = ({ title = 'Button', onPress, style, textStyle, disabled = false }) => {
   return (
-    <View style={styles.container}>
-      <Text style={styles.text}>CustomButton</Text>
-    </View>
+    <TouchableOpacity
+      style={[styles.button, style]}
+      onPress={onPress}
+      disabled={disabled}
+      activeOpacity={0.7}>
+      <Text style={[styles.text, textStyle]}>{title}</Text>
+    </TouchableOpacity>
   );
 };
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
+  button: {
     alignItems: 'center',
+    justifyContent: 'center',
   },
-  text: {
-    fontSize: 16,
-  },
+  text: {},
 });
 
 export default CustomButton;

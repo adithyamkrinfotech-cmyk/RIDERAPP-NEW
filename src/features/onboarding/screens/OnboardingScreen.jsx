@@ -52,7 +52,11 @@ const OnboardingScreen = () => {
       duration: 220,
       useNativeDriver: true,
     }).start(() => {
-      navigation.navigate(ROUTES.WELCOME);
+      if (navigation.getState().routeNames.includes(ROUTES.AUTH)) {
+        navigation.navigate(ROUTES.AUTH, { screen: ROUTES.WELCOME });
+      } else {
+        navigation.navigate(ROUTES.WELCOME);
+      }
       transitionAnim.setValue(1);
     });
   };

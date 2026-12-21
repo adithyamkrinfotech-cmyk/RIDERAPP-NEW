@@ -1,16 +1,22 @@
-export const defaultScreenOptions = {
-  headerShown: false,
-};
-
 export const ROUTES = {
-  // Onboarding & Auth
+  // Root routes
   SPLASH: 'Splash',
   ONBOARDING: 'Onboarding',
+  AUTH: 'Auth',
+  REGISTRATION: 'Registration',
+  MAIN_TABS: 'MainTabs',
+  MAIN: 'Main',
+  DELIVERY: 'Delivery',
+
+  // Auth routes
   WELCOME: 'Welcome',
   LOGIN: 'Login',
   VERIFY_OTP: 'VerifyOTP',
 
-  // Registration
+  // Registration routes
+  VERIFICATION_HUB: 'VerificationHub',
+  VERIFICATION_STATUS: 'VerificationStatus',
+  PERSONAL_INFORMATION: 'PersonalInformation',
   PERSONAL_INFO: 'PersonalInformation',
   PERSONAL_DOCUMENTS: 'PersonalDocuments',
   VEHICLE_REGISTRATION: 'VehicleRegistration',
@@ -18,14 +24,19 @@ export const ROUTES = {
   APPLICATION_PENDING: 'ApplicationPending',
   APPLICATION_REJECTED: 'ApplicationRejected',
 
-  // Main Tabs
-  DASHBOARD_TAB: 'DashboardTab',
-  EARNINGS_TAB: 'EarningsTab',
-  HISTORY_TAB: 'HistoryTab',
-  PROFILE_TAB: 'ProfileTab',
-  SUPPORT_TAB: 'SupportTab',
+  // Main tab routes
+  DASHBOARD: 'Dashboard',
+  DASHBOARD_TAB: 'Dashboard',
+  EARNINGS: 'Earnings',
+  EARNINGS_TAB: 'Earnings',
+  DELIVERY_HISTORY: 'DeliveryHistory',
+  HISTORY_TAB: 'DeliveryHistory',
+  PROFILE: 'Profile',
+  PROFILE_TAB: 'Profile',
+  SUPPORT: 'Support',
+  SUPPORT_TAB: 'Support',
 
-  // Delivery Workflow
+  // Delivery workflow routes
   NEW_DELIVERY_OFFER: 'NewDeliveryOffer',
   OFFER_DETAILS: 'OfferDetails',
   PICKUP: 'Pickup',
@@ -35,3 +46,13 @@ export const ROUTES = {
   PROOF_OF_DELIVERY: 'ProofOfDelivery',
   DELIVERY_COMPLETE: 'DeliveryComplete',
 };
+
+export const defaultStackScreenOptions = {
+  headerShown: false,
+};
+
+export const defaultTabScreenOptions = {
+  headerShown: false,
+};
+
+export const defaultScreenOptions = defaultStackScreenOptions;

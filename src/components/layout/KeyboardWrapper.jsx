@@ -1,22 +1,19 @@
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { KeyboardAvoidingView, Platform, StyleSheet } from 'react-native';
 
-const KeyboardWrapper = () => {
+const KeyboardWrapper = ({ children, style }) => {
   return (
-    <View style={styles.container}>
-      <Text style={styles.text}>KeyboardWrapper</Text>
-    </View>
+    <KeyboardAvoidingView
+      style={[styles.container, style]}
+      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
+      {children}
+    </KeyboardAvoidingView>
   );
 };
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  text: {
-    fontSize: 16,
   },
 });
 
